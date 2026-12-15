@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="把店家與地點的真實感受整理成可複製的繁體中文評論，並清楚分開公開參考與未確認資訊。" />
+    <title>店面評價評論｜城市票券檔案館</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="paper-grain" aria-hidden="true"></div>
+    <header class="site-header shell">
+      <a class="brand" href="./" aria-label="店面評價評論首頁">
+        <span class="brand-mark" aria-hidden="true">SR</span>
+        <span>
+          <strong>店面評價評論</strong>
+          <small>URBAN TICKET ARCHIVE</small>
+        </span>
+      </a>
+      <div class="header-meta">
+        <span class="status-dot"></span>
+        <span>前端示範版</span>
+        <span class="version-stamp">CANDIDATE 0.1</span>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">FIELD NOTE / 01</p>
+          <h1 id="page-title">把這次感受，<br /><em>整理成一張票券。</em></h1>
+          <p class="hero-lead">你提供親身經驗，我們只整理、不替你補寫。公開評價留在參考區，哪些已確認、哪些未知，一眼分開。</p>
+        </div>
+        <div class="hero-ticket" aria-label="本網站的三段流程">
+          <div class="ticket-topline"><span>ARCHIVE CARD</span><span>NO. 0001</span></div>
+          <div class="ticket-stamp">真實感受<br /><strong>優先</strong></div>
+          <p>一張評論票券，<br />只收錄你真的體驗過的事。</p>
+          <div class="ticket-barcode" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </section>
+
+      <nav class="process-rail" aria-label="評論整理流程">
+        <div class="process-step active"><span>01</span><b>輸入</b><small>留下本次感受</small></div>
+        <div class="process-line"></div>
+        <div class="process-step"><span>02</span><b>分層</b><small>拆開公開參考</small></div>
+        <div class="process-line"></div>
+        <div class="process-step"><span>03</span><b>交付</b><small>複製你的評論</small></div>
+      </nav>
+
+      <section class="workspace-grid" aria-label="評論工作區">
+        <article class="panel form-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">YOUR FIELD NOTE</p>
+              <h2>先留下這次的事</h2>
+            </div>
+            <span class="index-tag">INPUT / A</span>
+          </div>
+          <p class="panel-intro">必填欄位只需要兩個：去了哪裡，以及你實際感受到什麼。其他欄位都是幫助定位，不會自動增加體驗。</p>
+
+          <form id="review-form" novalidate>
+            <div class="form-grid">
+              <label class="field full-width">
+                <span>店家／地點名稱 <b>*</b></span>
+                <input id="place-name" name="place_name" type="text" placeholder="例如：青田七六、某某咖啡" autocomplete="organization" required />
+              </label>
+              <label class="field">
+                <span>地址／分店 <small>可選</small></span>
+                <input id="address-branch" name="address_or_branch" type="text" placeholder="例如：台北大安店" />
+              </label>
+              <label class="field">
+                <span>造訪日期 <small>可選</small></span>
+                <input id="visit-date" name="visit_date" type="date" />
+              </label>
+              <label class="field full-width">
+                <span>消費項目／服務 <small>可選</small></span>
+                <input id="items-service" name="items_or_service" type="text" placeholder="例如：午餐、剪髮、看展" />
+              </label>
+              <label class="field full-width experience-field">
+                <span>你的實際感受 <b>*</b> <small>一句話也可以</small></span>
+                <textarea id="user-experience" name="user_experience" rows="5" placeholder="只寫你這次真的感受到的事，例如：服務很快，價格可以接受。" required></textarea>
+                <div class="field-helper"><span>第一手感受會是評論主體</span><span id="experience-count">0 字</span></div>
+              </label>
+            </div>
+
+            <div class="subsection-heading"><span class="rule-number">02</span><h3>調整句子的氣質</h3><span class="subsection-note">不會改動事實</span></div>
+            <div class="tone-options" role="radiogroup" aria-label="評論語氣">
+              <label class="tone-option selected"><input type="radio" name="tone" value="natural" checked /><span>自然</span><small>像跟朋友分享</small></label>
+              <label class="tone-option"><input type="radio" name="tone" value="short" /><span>簡短</span><small>直白不繞路</small></label>
+              <label class="tone-option"><input type="radio" name="tone" value="objective" /><span>客觀</span><small>保留判斷邊界</small></label>
+              <label class="tone-option"><input type="radio" name="tone" value="positive" /><span>偏正面</span><small>只調整句型</small></label>
+              <label class="tone-option"><input type="radio" name="tone" value="negative" /><span>偏負面</span><small>保留不滿</small></label>
+            </div>
+
+            <div class="subsection-heading status-heading"><span class="rule-number">03</span><h3>選擇公開資料情境</h3><span class="subsection-note">前端驗收用示範</span></div>
+            <label class="field">
+              <span>公開評價存取狀態</span>
+              <select id="public-status" name="public_status">
+                <option value="demo">本機示範資料（正／負／分歧）</option>
+                <option value="notAccessible">Google 評論無法讀取</option>
+                <option value="summaryOnly">僅看見搜尋摘要</option>
+                <option value="notVerified">尚未確認來源</option>
+                <option value="expired">來源已過期</option>
+                <option value="deleted">來源已刪除</option>
+                <option value="blocked">政策閘門阻擋</option>
+                <option value="unknown">來源狀態未知</option>
+                <option value="conflict">同名店／分店衝突</option>
+              </select>
+            </label>
+            <p class="demo-note"><span class="mini-dot yellow"></span>這裡的公開資料是本機示範，不代表已連線 Google，也不會寫進你的第一人稱評論。</p>
+
+            <div id="form-error" class="form-alert" role="alert" hidden></div>
+            <div class="form-actions">
+              <button class="button button-primary" type="submit"><span>生成我的評論</span><span class="button-arrow">↗</span></button>
+              <button class="button button-quiet" id="clear-button" type="button">清除重填</button>
+            </div>
+          </form>
+        </article>
+
+        <aside class="panel evidence-panel" aria-labelledby="evidence-title">
+          <div class="panel-heading compact">
+            <div>
+              <p class="eyebrow">PUBLIC REFERENCE</p>
+              <h2 id="evidence-title">公開參考，不是你的經歷</h2>
+            </div>
+            <span class="index-tag">INPUT / B</span>
+          </div>
+          <div class="source-banner"><span class="source-icon">◎</span><span>前端示範資料｜未連線 Google</span></div>
+          <p class="panel-intro">公開消費者分享只放在這裡，作為背景與交叉參考。它不會被改寫成「我覺得」或「我遇到」。</p>
+
+          <div class="evidence-status-row">
+            <div><small>來源</small><strong id="evidence-source-status">LOCAL_DEMO_ONLY</strong></div>
+            <div><small>查證</small><strong id="evidence-verification-status">待生成</strong></div>
+          </div>
+          <div id="evidence-list" class="evidence-list" aria-live="polite">
+            <div class="empty-evidence"><span class="empty-icon">✳</span><p>生成後，這裡會顯示正面、負面與分歧意見。</p></div>
+          </div>
+          <div class="evidence-footnote"><span class="mini-dot coral"></span><span>沒有足夠來源時會顯示 UNKNOWN／NOT_VERIFIED，不補上評分、評論數或店家細節。</span></div>
+          <details class="trace-panel" open>
+            <summary>來源追溯與政策閘門</summary>
+            <p class="trace-lead">以下欄位是可反查的來源紀錄與摘要紀錄。本輪只顯示明確標記的本機 fixture，不代表已呼叫 Google API。</p>
+            <div class="trace-section">
+              <h3>Source record</h3>
+              <dl class="trace-grid">
+                <div><dt>source_id</dt><dd id="trace-source-id">NONE</dd></div>
+                <div><dt>platform</dt><dd id="trace-platform">NONE</dd></div>
+                <div><dt>source_url</dt><dd id="trace-url">NONE</dd></div>
+                <div><dt>source_type</dt><dd id="trace-type">NONE</dd></div>
+                <div><dt>retrieved_at</dt><dd id="trace-retrieved-at">NONE</dd></div>
+                <div><dt>published_at</dt><dd id="trace-published-at">NONE</dd></div>
+                <div><dt>place_id</dt><dd id="trace-place-id">NONE</dd></div>
+                <div><dt>acquisition_method</dt><dd id="trace-acquisition">NONE</dd></div>
+                <div><dt>acquisition_basis</dt><dd id="trace-acquisition-basis">NONE</dd></div>
+                <div><dt>reuse_permission_status</dt><dd id="trace-permission">NONE</dd></div>
+                <div><dt>permission_evidence_ref</dt><dd id="trace-permission-ref">NONE</dd></div>
+                <div><dt>policy_checked_at</dt><dd id="trace-policy-checked">NONE</dd></div>
+                <div><dt>allowed_operations</dt><dd id="trace-allowed">NONE</dd></div>
+                <div><dt>blocked_operations</dt><dd id="trace-blocked">NONE</dd></div>
+                <div><dt>source_status</dt><dd id="trace-status">NONE</dd></div>
+                <div><dt>attribution</dt><dd id="trace-attribution">NONE</dd></div>
+              </dl>
+            </div>
+            <div class="trace-section">
+              <h3>Summary record</h3>
+              <dl class="trace-grid">
+                <div><dt>summary_id</dt><dd id="trace-summary-id">NONE</dd></div>
+                <div><dt>evidence_refs</dt><dd id="trace-evidence-refs">NONE</dd></div>
+                <div><dt>summary_type</dt><dd id="trace-summary-type">NONE</dd></div>
+                <div><dt>generated_at</dt><dd id="trace-generated-at">NONE</dd></div>
+                <div><dt>coverage_period</dt><dd id="trace-coverage">NONE</dd></div>
+                <div><dt>query_scope</dt><dd id="trace-query-scope">NONE</dd></div>
+                <div><dt>result_count</dt><dd id="trace-result-count">NONE</dd></div>
+                <div><dt>sorting_method</dt><dd id="trace-sorting">NONE</dd></div>
+                <div><dt>dataset_completeness</dt><dd id="trace-completeness">NONE</dd></div>
+                <div><dt>representativeness_warning</dt><dd id="trace-warning">NONE</dd></div>
+              </dl>
+            </div>
+            <div class="trace-section policy-gate">
+              <h3>Policy gate</h3>
+              <dl class="trace-grid">
+                <div><dt>status</dt><dd id="trace-policy-status">UNKNOWN</dd></div>
+                <div><dt>operation</dt><dd id="trace-policy-operation">UNKNOWN</dd></div>
+                <div><dt>decision</dt><dd id="trace-policy-decision">UNKNOWN</dd></div>
+                <div><dt>reason</dt><dd id="trace-policy-reason">UNKNOWN</dd></div>
+              </dl>
+            </div>
+          </details>
+        </aside>
+      </section>
+
+      <section class="output-section" aria-labelledby="output-title">
+        <div class="output-section-heading">
+          <div>
+            <p class="eyebrow">DELIVERY DESK / 03</p>
+            <h2 id="output-title">你的評論票券</h2>
+          </div>
+          <span id="result-state" class="result-state neutral">等待輸入</span>
+        </div>
+
+        <div id="clarify-banner" class="clarify-banner" role="status" hidden>
+          <span class="clarify-icon">!</span>
+          <div><strong>需要先確認地點</strong><p id="clarify-text">請補充分店或地址，避免把不同地點的公開資料混在一起。</p></div>
+        </div>
+
+        <div id="comment-panel" class="comment-ticket empty" aria-live="polite">
+          <div class="comment-ticket-top"><span id="comment-label">COMMENT / NOT READY</span><span id="comment-location">—</span></div>
+          <div class="comment-content">
+            <span class="quote-mark">“</span>
+            <p id="comment-text">填入你的店家與實際感受，這裡會出現一段可以直接複製的評論。</p>
+            <span class="quote-mark quote-end">”</span>
+          </div>
+          <div class="comment-ticket-bottom">
+            <span id="word-count">0 字</span>
+            <span id="comment-boundary">第一人稱事實待輸入</span>
+            <button id="copy-button" class="button button-copy" type="button" disabled><span>複製評論</span><span class="copy-icon">□</span></button>
+          </div>
+          <div id="copy-feedback" class="copy-feedback" role="status" aria-live="polite" hidden></div>
+        </div>
+
+        <div class="verification-grid">
+          <article class="verification-card">
+            <div class="verification-card-heading"><span class="card-number">01</span><h3>查證備註</h3></div>
+            <dl>
+              <div><dt>店家／地點</dt><dd id="note-place">尚未輸入</dd></div>
+              <div><dt>使用者感受</dt><dd id="note-experience">尚未輸入</dd></div>
+              <div><dt>公開評價參考</dt><dd id="note-public">尚未生成</dd></div>
+            </dl>
+          </article>
+          <article class="verification-card">
+            <div class="verification-card-heading"><span class="card-number">02</span><h3>狀態與限制</h3></div>
+            <dl>
+              <div><dt>評論存取</dt><dd id="note-access">NOT_RUN</dd></div>
+              <div><dt>未確認事項</dt><dd id="note-unknown">NONE</dd></div>
+              <div><dt>查證狀態</dt><dd id="note-verification" class="status-text">NOT_RUN</dd></div>
+            </dl>
+          </article>
+        </div>
+        <div class="hard-boundary"><span class="boundary-lock">⌁</span><p><strong>最後決定權在你。</strong> 這只是可編輯的評論草稿，不會自動發布到 Google、社群或其他網站，也不會替你評分或留言。</p></div>
+      </section>
+    </main>
+
+    <footer class="site-footer shell">
+      <span>STORE REVIEW / ARCHIVE NOTE</span>
+      <span>本機前端示範｜未連線外部評價服務</span>
+    </footer>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

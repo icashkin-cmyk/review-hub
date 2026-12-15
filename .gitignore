@@ -1,0 +1,10 @@
+.DS_Store
+.env
+.env.*
+*.log
+.manas/
+.manus/
+mvp-evidence/
+node_modules/
+__pycache__/
+.pytest_cache/
