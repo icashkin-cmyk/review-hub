@@ -5,8 +5,21 @@ const form = $('#review-form');
 const placeNameInput = $('#place-name');
 const addressInput = $('#address-branch');
 const dateInput = $('#visit-date');
+const phoneInput = $('#phone');
+const openingHoursInput = $('#opening-hours');
+const paymentMethodsInput = $('#payment-methods');
 const itemsInput = $('#items-service');
 const experienceInput = $('#user-experience');
+const evidenceNotesInput = $('#evidence-notes');
+const visualObservationInput = $('#visual-observation');
+const temperatureFireInput = $('#temperature-fire');
+const textureInput = $('#texture');
+const seasoningInput = $('#seasoning');
+const petFriendlyInput = $('#pet-friendly');
+const parkingObservationInput = $('#parking-observation');
+const threadPersonaInput = $('#thread-persona');
+const threadHookInput = $('#thread-hook');
+const threadHiddenInput = $('#thread-hidden');
 const statusInput = $('#public-status');
 const formError = $('#form-error');
 const clearButton = $('#clear-button');
@@ -66,8 +79,21 @@ function formData() {
     placeName: placeNameInput.value,
     addressOrBranch: addressInput.value,
     visitDate: dateInput.value,
+    phone: phoneInput.value,
+    openingHours: openingHoursInput.value,
+    paymentMethods: paymentMethodsInput.value,
     itemsOrService: itemsInput.value,
     experience: experienceInput.value,
+    evidenceNotes: evidenceNotesInput.value,
+    visualObservation: visualObservationInput.value,
+    temperatureFire: temperatureFireInput.value,
+    texture: textureInput.value,
+    seasoning: seasoningInput.value,
+    petFriendly: petFriendlyInput.value,
+    parkingObservation: parkingObservationInput.value,
+    threadPersona: threadPersonaInput.value,
+    threadHook: threadHookInput.value,
+    threadHidden: threadHiddenInput.value,
     tone: selectedTone(),
     publicStatus: statusInput.value,
   };

@@ -75,29 +75,31 @@ export function hasEntityConflict({ placeName = '', addressOrBranch = '', public
   return publicStatus === 'conflict' || (nameHint && !clean(addressOrBranch));
 }
 
-export function composeComment({ placeName, addressOrBranch, visitDate, itemsOrService, experience, tone = 'natural' }) {
+export function composeComment({ placeName, addressOrBranch, visitDate, itemsOrService, experience, visualObservation, temperatureFire, texture, seasoning, tone = 'natural' }) {
   const place = clean(placeName);
   const feeling = clean(experience);
   const service = clean(itemsOrService);
   const branch = clean(addressOrBranch);
   const date = clean(visitDate);
   const context = [service && `這次${service}`, branch && `地點是${branch}`, date && `造訪日期為${date}`].filter(Boolean).join('，');
+  const observation = [visualObservation, temperatureFire, texture, seasoning].map(clean).filter(Boolean).join('；');
+  const observationNote = observation ? `現場記錄：${observation}。` : '';
   const location = `「${place}」`;
   const detail = context ? `${location}，${context}` : location;
 
   if (tone === 'short') {
-    return `這次到${detail}，我的實際感受是：${feeling}。以上是本次親身體驗，其他資訊請再自行確認。`;
+    return `這次到${detail}，我的實際感受是：${feeling}。${observationNote}以上是本次親身體驗，其他資訊請再自行確認。`;
   }
   if (tone === 'objective') {
-    return `就這次在${detail}的體驗，我的感受是：${feeling}。以上僅整理本次親身經驗，不延伸推論其他情況。`;
+    return `就這次在${detail}的體驗，我的感受是：${feeling}。${observationNote}以上僅整理本次親身經驗，不延伸推論其他情況。`;
   }
   if (tone === 'positive') {
-    return `這次到${detail}，我想分享這次的感受：${feeling}。這是本次實際體驗，提供給大家參考；其他資訊仍建議自行確認。`;
+    return `這次到${detail}，我想分享這次的感受：${feeling}。${observationNote}這是本次實際體驗，提供給大家參考；其他資訊仍建議自行確認。`;
   }
   if (tone === 'negative') {
-    return `這次到${detail}，我想先記錄這次實際感受：${feeling}。以上是本次經驗，不代表其他時段或所有人的情況。`;
+    return `這次到${detail}，我想先記錄這次實際感受：${feeling}。${observationNote}以上是本次經驗，不代表其他時段或所有人的情況。`;
   }
-  return `這次到${detail}，我的實際感受是：${feeling}。以上內容是我這次親身體驗，提供給其他人參考；未提及的店家資訊不代表我已確認。`;
+  return `這次到${detail}，我的實際感受是：${feeling}。${observationNote}以上內容是我這次親身體驗，提供給其他人參考；未提及的店家資訊不代表我已確認。`;
 }
 
 export function buildEvidence(publicStatus = 'demo') {
